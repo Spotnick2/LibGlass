@@ -210,10 +210,10 @@ copies: never edit them here. A kit need is an issue on the kit, worked around i
 runs against the `..\WowTestKit` working copy instead of the pin.
 
 - `tests\wow_stubs.lua` adds what the library and its probe use beyond the kit's core (strict
-  globals, `newproxy` secrets, the widget method recorder, `hooksecurefunc`...). It keeps the
-  per-widget call log the parity and no-repaint checks read (`WoW.widgets`, each one's `w._log`;
-  WowTestKit #67), `_alpha` as the record of every `SetAlpha` asked for (`GetAlpha` reads 1 on
-  a gradient), and `HookScript` kept in `w._hooks`.
+  globals, `newproxy` secrets, the widget method recorder, `hooksecurefunc`...). It keeps `_alpha`
+  as the record of every `SetAlpha` asked for (`GetAlpha` reads 1 on a gradient), and `HookScript`
+  kept in `w._hooks`. The per-widget call log the parity and no-repaint checks read (`WoW.widgets`,
+  each one's `w._log`) is the kit's.
 - `tests\harness.lua` loads the library **through the XML's order** (`xmlScripts`, `copyOf`,
   `loadCopy`), and the probe through its TOC. LibGlass has no TOC of its own, so there's no
   `test_toc`: a file the XML lists that doesn't exist fails every test's load.
