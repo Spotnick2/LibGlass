@@ -12,12 +12,14 @@ local root = foreverProbeRoot("test_probe")
 
 -- Screenshots: the host shoots from its OnUpdate driver (hide, settle, the
 -- gap between shots), then waits for SCREENSHOT_SUCCEEDED. The test owns the
--- clock. A step with a screenshot moves on only once its shot is done.
+-- clock, and passes each tick its seconds, which move the kit's time(): the
+-- host leaves over a second of it between shots. A step with a screenshot
+-- moves on only once its shot is done.
 local clock, shots = 100, 0
 rawset(_G, "GetTime", function() return clock end)
 rawset(_G, "Screenshot", function() shots = shots + 1 end)
 local function shoot()
-    for _ = 1, 8 do clock = clock + 0.5; WoW.tick() end
+    for _ = 1, 8 do clock = clock + 0.5; WoW.tick(0.5) end
     WoW.fire("SCREENSHOT_SUCCEEDED")
 end
 
