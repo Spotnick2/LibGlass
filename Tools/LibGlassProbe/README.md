@@ -172,6 +172,13 @@ highlight, hotkey, count, a bronze frame to fade, a cooldown):
 - **Logged:** each skin's step failures and the look in use. Also `/fp lg button` and
   `/fp lg buttonlook <key> <value>`.
 
+## A rim colour without an alpha (#78, r14): `/fp steps lg r14`
+
+`Rim.lua`. Up to r13, `SetSurfaceRim(g, r, g, b)` made the rim opaque instead of keeping its alpha.
+Four controls of one instance, rims at 0.35: untouched, white with no alpha, white at alpha 1 (what
+r13 drew), red with no alpha. Then 2 and 4 are coloured again while disabled. Each run step checks
+every rim's `GetAlpha()` against the alpha it should have. Also `/fp lg r14`.
+
 ## Commands
 
 `/fp lg` lists them all. The r7 board also has manual controls: `r7` (built fresh), `wash 0..1`,

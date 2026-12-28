@@ -1,5 +1,5 @@
 # WowTestKit for these tests: the commit, and the client build to test against.
 # 70959: the newest build the kit has data for (LibGlass records no MEASURED_ON_BUILD).
-sha=44042d5166f22e655da3b3b9005875e64150d313
+sha=8ee68d72b0db3d7d992354cc4dafbfcf226546c1
 build=70959
 api=2

@@ -71,7 +71,7 @@ packager clones externals anonymously, so it must stay public). License: MIT.
   `C:\Projects\WoW\References\Docs\PROBES.md` before changing it). It embeds this checkout. It holds
   the r6 track comparison and the r7 disabled-look check (`/fp steps lg r7`); `Pearl.lua` holds the
   #64 procedures (`/fp steps lg repaint`, `/fp steps lg pearl`); `Buttons.lua` the r13 button
-  skin's (`/fp steps lg button`, #46). Never packaged.
+  skin's (`/fp steps lg button`, #46); `Rim.lua` the r14 rim check (`/fp steps lg r14`, #78). Never packaged.
 - **`docs\GLASS-MATERIAL.md`**: the material write-up (moved here from GlassUnitFrames). **Any
   change to `LibGlass.lua`, `Tools/make_textures.py` or the material parameters updates it in
   the same commit.**
