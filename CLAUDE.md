@@ -13,8 +13,12 @@ AltStable and LibGroupBuffs.
 Players never install it: each addon embeds a copy under `Libs\LibGlass-1.0\` through `.pkgmeta`
 externals, and LibStub runs the newest copy loaded.
 
-**Status (2026-11-18): `r13` released** (tag on `5b2c9ab`, #46/#73; every tag from r1 has a GitHub
-Release, #30). It adds `Glass.Button`, Glass Action Bars' button skin moved into the library
+**Status (2026-12-28): `r14` released** (tag on `81f7863`, #78/#79; every tag from r1 has a GitHub
+Release, #30). A fix: `SetSurfaceRim` with a colour and no alpha keeps the rim's alpha (r9 to r13 made
+the rim opaque). Checked on 71619 with `/fp steps lg r14`. No consumer change is needed; pins move to
+r14 on their next release.
+
+`r13` is `5b2c9ab` (#46/#73). It adds `Glass.Button`, Glass Action Bars' button skin moved into the library
 (`docs/GLASS-MATERIAL.md` section 8, the contract below), and 7 `button_*` textures. Checked on
 70959 with `/fp steps lg button`. Glass Action Bars migrates onto it next (with a look parity
 check), then Apotheca#41 pins r13; other consumers move their pins on their next release.

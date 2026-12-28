@@ -6,9 +6,8 @@ faked with layered textures (real backdrop blur isn't available to addons).
 
 Embedded with LibStub; players don't install it separately.
 
-> **Status:** r13 released: `Glass.Button`, the glass button skin from Glass Action Bars (rim over
-> the icon, hover halo, click ripple, frosted empty slots, Pearl's gloss and socket), shared so any
-> addon's buttons can wear it.
+> **Status:** r14 released: `SetSurfaceRim` with a colour and no alpha keeps the rim's alpha, as
+> documented (r9 to r13 made the rim opaque).
 
 ## Embedding
 
