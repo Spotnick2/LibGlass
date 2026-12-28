@@ -2,7 +2,7 @@
 RELEASES = { "LibGlass-r1.lua", "LibGlass-r2.lua", "LibGlass-r3.lua", "LibGlass-r4.lua",
              "LibGlass-r5.lua", "LibGlass-r6.lua", "LibGlass-r7.lua", "LibGlass-r8.lua",
              "LibGlass-r9.lua", "LibGlass-r10.lua", "LibGlass-r11.lua", "LibGlass-r12.lua",
-             "LibGlass-r13.lua" }
+             "LibGlass-r13.lua", "LibGlass-r14.lua" }
 
 -- harness.lua: the library loader. dofile it after wow_stubs.lua.
 -- Run from the repo root so the relative paths resolve.
