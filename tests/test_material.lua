@@ -458,7 +458,7 @@ do
     -- Colour only: vertex RGB, the alpha left to the instance.
     check(R.SetSurfaceRim(a, 0.2, 0.6, 1), "SetSurfaceRim returns true")
     local v = a.rim._vertex
-    check(v and v[1] == 0.2 and v[2] == 0.6 and v[3] == 1 and v[4] == 1, "the rim's vertex colour, opaque")
+    check(v and v[1] == 0.2 and v[2] == 0.6 and v[3] == 1 and v[4] == nil, "the rim's vertex colour, no alpha passed (#78)")
     eq(a.rim._alpha, 0.7, "a nil alpha keeps the rim's")
     eq(b.rim._vertex, nil, "the other surface's rim untouched")
     R.SetRimAlpha(0.5)
@@ -479,6 +479,8 @@ do
     -- Disabled: the alpha becomes the base enabling gives back.
     R.SetSurfaceEnabled(a, false)
     near(a.rim._alpha, 0.12 * D, "disabled: the own rim dimmed")
+    R.SetSurfaceRim(a, 0, 1, 0)
+    near(a.rim._alpha, 0.12 * D, "a colour alone while disabled keeps it dimmed (#78)")
     R.SetSurfaceRim(a, 1, 0, 0, 0.3)
     near(a.rim._alpha, 0.3 * D, "an alpha set while disabled stays dimmed")
     R.SetSurfaceEnabled(a, true)

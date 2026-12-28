@@ -39,7 +39,7 @@
 --   and TUNABLES; it never repaints or rebuilds what an older copy built.
 -- - lib.ready = MINOR is the last line: New refuses a half-loaded copy.
 
-local MAJOR, MINOR = "LibGlass-1.0", 13
+local MAJOR, MINOR = "LibGlass-1.0", 14
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then return end   -- an equal or newer copy is already loaded
 
@@ -1013,7 +1013,7 @@ function lib.impl.SetSurfaceRim(inst, g, r, gg, b, a)
     if not (inRange(r, 0, 1) and inRange(gg, 0, 1) and inRange(b, 0, 1) and (a == nil or inRange(a, 0, 1))) then
         return false
     end
-    g.rim:SetVertexColor(r, gg, b, 1)
+    g.rim:SetVertexColor(r, gg, b)   -- no alpha: the client would make it the rim's own (#78)
     if a ~= nil then
         g.rim.glassOwnAlpha = true
         setBase(g.rim, a)

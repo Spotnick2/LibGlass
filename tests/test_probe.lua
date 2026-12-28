@@ -773,6 +773,32 @@ fp("lg hide")
 check(not BT.PB.root:IsShown(), "lg hide closes the button board")
 
 ------------------------------------------------------------------------------
+-- #78: a rim colour without an alpha, end to end
+------------------------------------------------------------------------------
+local RM = ns._test.Rim.RB
+fp("steps lg r14")
+local mrec = ForeverProbeDB.steps.records["LibGlassProbe/r14"]
+check(mrec and mrec.status == "active", "/fp steps lg r14 starts it")
+eq(mrec.results[1].check, N >= 14 and "PASS" or "FAIL", "step 1 needs r14")
+S.Run(); shoot()   -- 2: the board
+eq(mrec.results[2].check, "PASS", "the client's alphas are the expected ones")
+eq(RM.controls[2].g.rim:GetAlpha(), 0.35, "white without an alpha keeps the instance's")
+eq(RM.controls[3].g.rim:GetAlpha(), 1, "the reference is opaque")
+S.Answer(true); S.Answer(true)
+S.Run(); shoot()   -- 5: disabled, coloured again
+eq(mrec.results[5].check, "PASS", "coloured while disabled, still dimmed")
+near(RM.controls[4].g.rim:GetAlpha(), 0.35 * D, "the red one too")
+S.Answer(true)
+S.Run()            -- 7: enabled
+eq(mrec.results[7].check, "PASS", "given back")
+S.Next()
+eq(mrec.status, "done", "the r14 procedure finishes")
+noErrors(mrec, "r14")
+fp("lg r14")
+fp("lg hide")
+check(not RM.root:IsShown(), "lg hide closes the rim board")
+
+------------------------------------------------------------------------------
 -- Nothing went wrong, nothing went to chat, the log clears in place
 ------------------------------------------------------------------------------
 eq(logCount("ERROR"), 0, "no command or step logged an error")

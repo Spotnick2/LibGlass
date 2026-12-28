@@ -11,3 +11,4 @@ LibGlassProbe.lua
 Pearl.lua
 Fonts.lua
 Buttons.lua
+Rim.lua
